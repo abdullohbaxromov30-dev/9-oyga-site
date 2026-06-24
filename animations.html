@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animations</title>
+    <link rel="icon" type="image/png" href="./pictures/logo.png" />
+    <link rel="stylesheet" href="./main.css">
+</head>
+<body >
+<div class="container">
+  <a class="back-home" href="./index.html"><img src="https://symbl-cdn.com/i/webp/55/20220915356626d0125b83aaa1a802.webp" alt=""></a>
+      <ul class="big-hero">
+        <li class="animations">
+          <details>
+                <summary>HTML</summary>
+                <pre><code>
+             <pre><code>
+&lt;div class="main-animation"&gt;
+  &lt;div class="cube-container"&gt;
+    &lt;div class="cube"&gt;
+      &lt;div class="face front"&gt;1&lt;/div&gt;
+      &lt;div class="face back"&gt;2&lt;/div&gt;
+      &lt;div class="face right"&gt;3&lt;/div&gt;
+      &lt;div class="face left"&gt;4&lt;/div&gt;
+      &lt;div class="face top"&gt;5&lt;/div&gt;
+      &lt;div class="face bottom"&gt;6&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+        </code></pre>
+              </details>
+
+              <details>
+                <summary>CSS</summary>
+                <pre><code>
+
+.cube-container {
+  width: 200px;
+  height: 200px;
+  perspective: 800px;
+  margin: 100px auto;
+}
+
+
+.cube {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  animation: rotateCube 12s infinite linear;
+}
+
+
+.face {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  background: rgba(0, 123, 255, 0.7);
+  border: 2px solid #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Arial, sans-serif;
+  font-size: 40px;
+  font-weight: bold;
+  color: white;
+}
+
+
+.front  { transform: translateZ(100px); }
+.back   { transform: rotateY(180deg) translateZ(100px); }
+.right  { transform: rotateY(90deg) translateZ(100px); }
+.left   { transform: rotateY(-90deg) translateZ(100px); }
+.top    { transform: rotateX(90deg) translateZ(100px); }
+.bottom { transform: rotateX(-90deg) translateZ(100px); }
+
+@keyframes rotateCube {
+  0% {
+    transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  100% {
+    transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg);
+  }
+}
+</code></pre>
+              </details>
+
+              <div class="cube-container">
+  <div class="cube">
+    <div class="face front">Animation</div>
+    <div class="face back">Animation</div>
+    <div class="face right">Animation</div>
+    <div class="face left">Animation</div>
+    <div class="face top">Animation</div>
+    <div class="face bottom">Animation</div>
+  </div>
+</div>
+        </li>
+        <li class="animations">
+  <details>
+    <summary>HTML</summary>
+    <pre><code>
+&lt;button class="pulse-btn"&gt;Click Me&lt;/button&gt;
+    </code></pre>
+  </details>
+
+  <details>
+    <summary>CSS</summary>
+    <pre><code>
+@keyframes btn-glow {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(78, 228, 255, 0.7);
+    filter: hue-rotate(0deg);
+  }
+  
+  25% {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px 5px rgba(78, 228, 255, 0.5);
+  }
+  
+  50% {
+    transform: scale(0.98);
+    box-shadow: 0 0 25px 10px rgba(78, 228, 255, 0.3);
+  }
+  
+  75% {
+    transform: scale(1.03);
+    box-shadow: 0 0 15px 5px rgba(78, 228, 255, 0.5);
+  }
+  
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(78, 228, 255, 0);
+    filter: hue-rotate(360deg);
+  }
+}
+
+.pulse-btn {
+  animation: btn-glow 3s ease infinite;
+  background-color: #4ee4ff;
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+  padding: 15px 30px;
+  border: 1px white solid;
+  border-radius: 15px;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.pulse-btn:hover {
+  background-color: #3bc2de;
+}
+    </code></pre>
+  </details>
+
+  <button class="pulse-btn">Click Me</button>
+</li>
+<li class="animations">
+  <details>
+    <summary>HTML</summary>
+    <pre><code>
+&lt;button class="neon-shine-btn"&gt;Explore&lt;/button>
+    </code></pre>
+  </details>
+
+  <details>
+    <summary>CSS</summary>
+    <pre><code>
+@keyframes shine-effect {
+  0% {
+    background-position: 0% 50%;
+    filter: hue-rotate(0deg);
+    box-shadow: 0 0 5px rgba(78, 228, 255, 0.5);
+  }
+  
+  50% {
+    background-position: 100% 50%;
+    box-shadow: 0 0 20px rgba(78, 228, 255, 0.8), 0 0 30px rgba(78, 228, 255, 0.4);
+  }
+  
+  100% {
+    background-position: 0% 50%;
+    filter: hue-rotate(360deg);
+    box-shadow: 0 0 5px rgba(78, 228, 255, 0.5);
+  }
+}
+
+.neon-shine-btn {
+  background: linear-gradient(-45deg, #4ee4ff, #8257e5, #222, #4ee4ff);
+  background-size: 300% 300%;
+  animation: shine-effect 4s ease infinite;
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+  padding: 15px 30px;
+  border: 1px white solid;
+  border-radius: 15px;
+  cursor: pointer;
+  outline: none;
+}
+    </code></pre>
+  </details>
+
+  <button class="neon-shine-btn">Explore</button>
+</li>
+<li class="animations">
+  <details>
+    <summary>HTML</summary>
+    <pre><code>
+&lt;div class="radio-container"&gt;
+  &lt;input type="radio" id="custom-radio" name="anim-group" class="neon-radio"&gt;
+  &lt;label for="custom-radio" class="radio-label"&gt;Option&lt;/label&gt;
+&lt;/div&gt;
+    </code></pre>
+  </details>
+
+  <details>
+    <summary>CSS</summary>
+    <pre><code>
+@keyframes radio-bounce {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(78, 228, 255, 0.7);
+    filter: hue-rotate(0deg);
+  }
+  
+  30% {
+    transform: scale(1.3) translateY(-3px);
+    box-shadow: 0 5px 15px rgba(78, 228, 255, 0.5);
+  }
+  
+  50% {
+    transform: scale(0.9) translateY(1px);
+    box-shadow: 0 2px 5px rgba(78, 228, 255, 0.3);
+  }
+  
+  70% {
+    transform: scale(1.1) translateY(-1px);
+  }
+  
+  100% {
+    transform: scale(1) translateY(0);
+    box-shadow: 0 0 0 4px rgba(78, 228, 255, 0);
+    filter: hue-rotate(360deg);
+  }
+}
+
+.radio-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: sans-serif;
+}
+
+.neon-radio {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 24px;
+  height: 24px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background-color: transparent;
+  cursor: pointer;
+  outline: none;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.neon-radio:checked {
+  border-color: #4ee4ff;
+  background-color: #4ee4ff;
+  animation: radio-bounce 0.6s ease-in-out forwards;
+}
+
+.neon-radio:checked::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #ffffff;
+}
+
+.radio-label {
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  user-select: none;
+}
+    </code></pre>
+  </details>
+
+  <div class="radio-container">
+    <input type="radio" id="custom-radio" name="anim-group" class="neon-radio">
+    <label for="custom-radio" class="radio-label">Option</label>
+  </div>
+</li>
+<li class="animations">
+  <details>
+    <summary>HTML</summary>
+    <pre><code>
+&lt;div class="checkbox-container"&gt;
+  &lt;input type="checkbox" id="custom-checkbox" class="neon-checkbox"&gt;
+  &lt;label for="custom-checkbox" class="checkbox-label"&gt;Task Complete&lt;/label&gt;
+&lt;/div&gt;
+    </code></pre>
+  </details>
+
+  <details>
+    <summary>CSS</summary>
+    <pre><code>
+@keyframes check-pop {
+  0% {
+    transform: scale(1) rotate(0deg);
+    filter: hue-rotate(0deg);
+  }
+  
+  35% {
+    transform: scale(1.3) rotate(-10deg);
+    box-shadow: 0 0 15px rgba(78, 228, 255, 0.6);
+  }
+  
+  65% {
+    transform: scale(0.9) rotate(5deg);
+  }
+  
+  100% {
+    transform: scale(1) rotate(0deg);
+    filter: hue-rotate(360deg);
+    box-shadow: 0 0 0px rgba(78, 228, 255, 0);
+  }
+}
+
+.checkbox-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: sans-serif;
+}
+
+.neon-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 24px;
+  height: 24px;
+  border: 2px solid #fff;
+  border-radius: 6px;
+  background-color: transparent;
+  cursor: pointer;
+  outline: none;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.neon-checkbox:checked {
+  border-color: #4ee4ff;
+  background-color: #4ee4ff;
+  animation: check-pop 0.5s ease-in-out forwards;
+}
+
+.neon-checkbox:checked::after {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 2px;
+  width: 6px;
+  height: 12px;
+  border: solid #ffffff;
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+}
+
+.checkbox-label {
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  user-select: none;
+}
+    </code></pre>
+  </details>
+
+  <div class="checkbox-container">
+    <input type="checkbox" id="custom-checkbox" class="neon-checkbox">
+    <label for="custom-checkbox" class="checkbox-label">Task Complete</label>
+  </div>
+</li>
+<li class="animations">
+  <details>
+    <summary>HTML</summary>
+    <pre><code>
+&lt;div class="input-container"&gt;
+  &lt;input type="text" class="neon-input" placeholder="Type something..."&gt;
+&lt;/div&gt;
+    </code></pre>
+  </details>
+
+  <details>
+    <summary>CSS</summary>
+    <pre><code>
+@keyframes input-glow {
+  0% {
+    box-shadow: 0 0 5px rgba(78, 228, 255, 0.4), inset 0 0 5px rgba(78, 228, 255, 0.2);
+    filter: hue-rotate(0deg);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(78, 228, 255, 0.8), inset 0 0 10px rgba(78, 228, 255, 0.4);
+  }
+  100% {
+    box-shadow: 0 0 5px rgba(78, 228, 255, 0.4), inset 0 0 5px rgba(78, 228, 255, 0.2);
+    filter: hue-rotate(360deg);
+  }
+}
+
+.input-container {
+  max-width: 300px;
+}
+
+.neon-input {
+  width: 100%;
+  padding: 12px 20px;
+  font-size: 16px;
+  color: #fff;
+  background-color: #1a1a1a;
+  border: 2px solid #fff;
+  border-radius: 15px;
+  outline: none;
+  box-sizing: border-box;
+  transition: all 0.3s ease-in-out;
+}
+
+.neon-input::placeholder {
+  color: #aaa;
+}
+
+.neon-input:hover {
+  border-color: #4ee4ff;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(78, 228, 255, 0.3);
+}
+
+.neon-input:focus {
+  border-color: #4ee4ff;
+  background-color: #111;
+  transform: scale(1.02);
+  animation: input-glow 3s linear infinite;
+}
+    </code></pre>
+  </details>
+
+  <div class="input-container">
+    <input maxlength="50" type="text" class="neon-input" placeholder="Type something...">
+  </div>
+</li>
+<li class="animations">
+  <details>
+    <summary>HTML</summary>
+    <pre><code>
+&lt;div class="secure-input-box"&gt;
+  &lt;input type="password" id="pass-field" class="cyber-pass" placeholder="Enter password..."&gt;
+  &lt;span class="toggle-eye" onclick="togglePass()"&gt;&#128065;&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+function togglePass() {
+  const input = document.getElementById('pass-field');
+  if (input.type === 'password') {
+    input.type = 'text';
+  } else {
+    input.type = 'password';
+  }
+}
+&lt;/script&gt;
+    </code></pre>
+  </details>
+
+  <details>
+    <summary>CSS</summary>
+    <pre><code>
+@keyframes border-draw {
+  0% {
+    border-color: #30363d;
+    box-shadow: 0 0 0 rgba(255, 7, 110, 0);
+  }
+  50% {
+    border-color: #ff007f;
+    box-shadow: 0 0 10px rgba(255, 0, 127, 0.3);
+  }
+  100% {
+    border-color: #7928ca;
+    box-shadow: 0 0 20px rgba(121, 40, 202, 0.5);
+  }
+}
+
+@keyframes eye-shiver {
+  0%, 100% { transform: translateY(-50%) scale(1); }
+  50% { transform: translateY(-50%) scale(1.15); }
+}
+
+.secure-input-box {
+  position: relative;
+  max-width: 300px;
+  display: flex;
+  align-items: center;
+}
+
+.cyber-pass {
+  width: 100%;
+  padding: 12px 45px 12px 15px;
+  font-size: 16px;
+  color: #fff;
+  background-color: #0b0d10;
+  border: 2px solid #30363d;
+  border-radius: 8px;
+  outline: none;
+  box-sizing: border-box;
+  transition: all 0.25s ease;
+}
+
+.cyber-pass::placeholder {
+  color: #57606a;
+}
+
+.cyber-pass:hover {
+  background-color: #12151a;
+  border-color: #7928ca;
+}
+
+.cyber-pass:focus {
+  background-color: #050608;
+  animation: border-draw 0.4s ease forwards;
+}
+
+.toggle-eye {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  font-size: 18px;
+  user-select: none;
+  filter: grayscale(100%) brightness(0.6);
+  transition: all 0.2s ease;
+}
+
+.secure-input-box:focus-within .toggle-eye {
+  filter: grayscale(0%) brightness(1);
+  animation: eye-shiver 0.5s ease-in-out infinite alternate;
+}
+
+.toggle-eye:active {
+  transform: translateY(-50%) scale(0.85);
+}
+    </code></pre>
+  </details>
+
+  <div class="secure-input-box">
+    <input type="password" id="pass-field" class="cyber-pass" placeholder="Enter password...">
+    <span class="toggle-eye" onclick="togglePass()">👁</span>
+  </div>
+</li>
+<li class="animations">
+  <details>
+    <summary>HTML</summary>
+    <pre><code>
+&lt;div class="stepper-box"&gt;
+  &lt;button class="step-btn" onclick="this.parentNode.querySelector('.liquid-number').stepDown()"&gt;-&lt;/button&gt;
+  &lt;input type="number" class="liquid-number" value="0" min="0" max="99" readonly&gt;
+  &lt;button class="step-btn" onclick="this.parentNode.querySelector('.liquid-number').stepUp()"&gt;+&lt;/button&gt;
+&lt;/div&gt;
+    </code></pre>
+  </details>
+
+  <details>
+    <summary>CSS</summary>
+    <pre><code>
+@keyframes liquid-stretch {
+  0% {
+    transform: scale(1, 1);
+    background-color: #ffaa00;
+  }
+  30% {
+    transform: scale(0.8, 1.4);
+    background-color: #ff5500;
+  }
+  60% {
+    transform: scale(1.3, 0.7);
+    background-color: #ff0055;
+  }
+  100% {
+    transform: scale(1, 1);
+    background-color: #ffaa00;
+  }
+}
+
+@keyframes btn-press {
+  0% { transform: scale(1); }
+  50% { transform: scale(0.85); }
+  100% { transform: scale(1); }
+}
+
+.stepper-box {
+  display: inline-flex;
+  align-items: center;
+  background-color: #1e1e24;
+  padding: 8px;
+  border-radius: 30px;
+  border: 2px solid #3a3a44;
+  gap: 5px;
+}
+
+.liquid-number {
+  width: 60px;
+  height: 50px;
+  border: none;
+  background-color: #ffaa00;
+  color: #fff;
+  font-size: 22px;
+  font-weight: 900;
+  text-align: center;
+  border-radius: 20px;
+  outline: none;
+  pointer-events: none;
+  font-family: 'Arial Black', sans-serif;
+  appearance: textfield;
+  -moz-appearance: textfield;
+  transition: all 0.2s ease;
+}
+
+.liquid-number::-webkit-outer-spin-button,
+.liquid-number::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.stepper-box:hover .liquid-number {
+  animation: liquid-stretch 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.step-btn {
+  width: 40px;
+  height: 40px;
+  border: none;
+  background-color: #2a2a35;
+  color: #fff;
+  font-size: 20px;
+  font-weight: bold;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.step-btn:hover {
+  background-color: #3a3a48;
+  color: #ffaa00;
+}
+
+.step-btn:active {
+  animation: btn-press 0.2s ease;
+}
+    </code></pre>
+  </details>
+
+  <div class="stepper-box">
+    <button class="step-btn" onclick="const input = this.parentNode.querySelector('.liquid-number'); input.stepDown(); const box = this.parentNode.querySelector('.liquid-number'); box.style.animation='none'; setTimeout(() => box.style.animation='liquid-stretch 0.5s ease', 5);">-</button>
+    <input type="number" class="liquid-number" value="5" min="0" max="99" readonly>
+    <button class="step-btn" onclick="const input = this.parentNode.querySelector('.liquid-number'); input.stepUp(); const box = this.parentNode.querySelector('.liquid-number'); box.style.animation='none'; setTimeout(() => box.style.animation='liquid-stretch 0.5s ease', 5);">+</button>
+  </div>
+</li>
+<li class="animations">
+  <details>
+    <summary>HTML</summary>
+    <pre><code>
+&lt;div class="calendar-input-box"&gt;
+  &lt;input type="date" class="cosmo-date"&gt;
+  &lt;span class="calendar-icon"&gt;&#128197;&lt;/span&gt;
+&lt;/div&gt;
+    </code></pre>
+  </details>
+
+  <details>
+    <summary>CSS</summary>
+    <pre><code>
+@keyframes orbit-rotate {
+  0% {
+    transform: rotate(0deg);
+    border-color: #ff3366;
+    box-shadow: 0 0 10px rgba(255, 51, 102, 0.3);
+  }
+  50% {
+    border-color: #33fff3;
+    box-shadow: 0 0 20px rgba(51, 255, 243, 0.5);
+  }
+  100% {
+    transform: rotate(360deg);
+    border-color: #ff3366;
+    box-shadow: 0 0 10px rgba(255, 51, 102, 0.3);
+  }
+}
+
+@keyframes pulse-icon {
+  0%, 100% { transform: translateY(-50%) scale(1); opacity: 0.6; }
+  50% { transform: translateY(-50%) scale(1.2); opacity: 1; color: #33fff3; }
+}
+
+.calendar-input-box {
+  position: relative;
+  max-width: 250px;
+  display: flex;
+  align-items: center;
+}
+
+.cosmo-date {
+  width: 100%;
+  padding: 12px 40px 12px 15px;
+  font-size: 16px;
+  color: #fff;
+  background-color: #121214;
+  border: 2px solid #2a2a30;
+  border-radius: 12px;
+  outline: none;
+  box-sizing: border-box;
+  font-family: sans-serif;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Standart kalendar ikonkasini yashirish */
+.cosmo-date::-webkit-calendar-picker-indicator {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.cosmo-date:hover {
+  background-color: #1a1a20;
+  border-color: #33fff3;
+  transform: translateY(-2px);
+}
+
+.cosmo-date:focus {
+  background-color: #0c0c0e;
+  border-color: #ff3366;
+  box-shadow: 0 0 15px rgba(255, 51, 102, 0.2);
+}
+
+.calendar-icon {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 18px;
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+
+.calendar-input-box:hover .calendar-icon {
+  animation: pulse-icon 1s infinite alternate;
+}
+    </code></pre>
+  </details>
+
+  <div class="calendar-input-box">
+    <input type="date" class="cosmo-date">
+  </div>
+</li>
+<li class="animations">
+  <details>
+    <summary>HTML</summary>
+    <pre><code>
+&lt;div class="switch-container"&gt;
+  &lt;input type="checkbox" id="cosmic-switch" class="galaxy-toggle"&gt;
+  &lt;label for="cosmic-switch" class="galaxy-label"&gt;
+    &lt;span class="cosmic-star"&gt;&lt;/span&gt;
+  &lt;/label&gt;
+&lt;/div&gt;
+    </code></pre>
+  </details>
+
+  <details>
+    <summary>CSS</summary>
+    <pre><code>
+@keyframes star-explode {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(78, 228, 255, 0.8), 0 0 0 0 rgba(130, 87, 229, 0.5);
+  }
+  50% {
+    transform: scale(1.2) rotate(180deg);
+    box-shadow: 0 0 15px 10px rgba(78, 228, 255, 0), 0 0 25px 20px rgba(130, 87, 229, 0);
+  }
+  100% {
+    transform: scale(1) rotate(360deg);
+    box-shadow: 0 0 0 0 rgba(78, 228, 255, 0), 0 0 0 0 rgba(130, 87, 229, 0);
+  }
+}
+
+@keyframes bg-glow {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.switch-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.galaxy-toggle {
+  appearance: none;
+  -webkit-appearance: none;
+  display: none;
+}
+
+.galaxy-label {
+  position: relative;
+  display: block;
+  width: 75px;
+  height: 38px;
+  background: linear-gradient(-45deg, #11141a, #222834, #11141a);
+  background-size: 200% 200%;
+  border: 2px solid #30363d;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  animation: bg-glow 4s ease infinite;
+}
+
+.cosmic-star {
+  position: absolute;
+  top: 4px;
+  left: 5px;
+  width: 26px;
+  height: 26px;
+  background-color: #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #fff, inset -3px -3px 5px rgba(0,0,0,0.2);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Switch yoqilgandagi holat */
+.galaxy-toggle:checked + .galaxy-label {
+  background: linear-gradient(-45deg, #8257e5, #4ee4ff, #240b36);
+  background-size: 200% 200%;
+  border-color: #4ee4ff;
+  box-shadow: 0 0 15px rgba(78, 228, 255, 0.3);
+}
+
+.galaxy-toggle:checked + .galaxy-label .cosmic-star {
+  left: 40px;
+  background-color: #ffffff;
+  box-shadow: 0 0 15px #4ee4ff, 0 0 25px #8257e5;
+  animation: star-explode 0.5s ease-in-out forwards;
+}
+
+/* Hover qilinganda kichik qimirlash effekti */
+.galaxy-label:hover .cosmic-star {
+  transform: scale(1.08);
+}
+
+.galaxy-toggle:active + .galaxy-label .cosmic-star {
+  width: 32px;
+}
+    </code></pre>
+  </details>
+
+  <div class="switch-container">
+    <input type="checkbox" id="cosmic-switch" class="galaxy-toggle">
+    <label for="cosmic-switch" class="galaxy-label">
+      <span class="cosmic-star"></span>
+    </label>
+  </div>
+</li>
+<li class="animations">
+  <details>
+    <summary>HTML</summary>
+    <pre><code>
+&lt;div class="toggle-wrapper"&gt;
+  &lt;input type="checkbox" id="liquid-switch" class="fluid-toggle"&gt;
+  &lt;label for="liquid-switch" class="fluid-label"&gt;
+    &lt;span class="fluid-drop"&gt;&lt;/span&gt;
+  &lt;/label&gt;
+&lt;/div&gt;
+    </code></pre>
+  </details>
+
+  <details>
+    <summary>CSS</summary>
+    <pre><code>
+@keyframes jelly-forward {
+  0% {
+    left: 6px;
+    width: 28px;
+    border-radius: 50%;
+  }
+  30% {
+    left: 6px;
+    width: 50px;
+    border-radius: 18px 25px 25px 18px;
+  }
+  60% {
+    left: 25px;
+    width: 45px;
+    border-radius: 25px 18px 18px 25px;
+  }
+  100% {
+    left: 40px;
+    width: 28px;
+    border-radius: 50%;
+  }
+}
+
+@keyframes jelly-backward {
+  0% {
+    left: 40px;
+    width: 28px;
+    border-radius: 50%;
+  }
+  30% {
+    left: 18px;
+    width: 50px;
+    border-radius: 25px 18px 18px 25px;
+  }
+  60% {
+    left: 6px;
+    width: 45px;
+    border-radius: 18px 25px 25px 18px;
+  }
+  100% {
+    left: 6px;
+    width: 28px;
+    border-radius: 50%;
+  }
+}
+
+.toggle-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fluid-toggle {
+  display: none;
+}
+
+.fluid-label {
+  position: relative;
+  display: block;
+  width: 80px;
+  height: 40px;
+  background-color: #1a1921;
+  border: 3px solid #2d2b3a;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: background-color 0.4s ease, border-color 0.4s ease;
+  box-sizing: border-box; /* O'lchamlar buzilmasligi uchun */
+}
+
+.fluid-drop {
+  position: absolute;
+  top: 3px; /* Aynan vertikal markazda turishi uchun 3px qilindi */
+  left: 6px;
+  width: 28px;
+  height: 28px;
+  background-color: #ff3b30;
+  border-radius: 50%;
+  box-shadow: 0 4px 10px rgba(255, 59, 48, 0.4);
+  animation: jelly-backward 0.4s ease-in-out forwards;
+}
+
+/* Switch yoqilgandagi holat */
+.fluid-toggle:checked + .fluid-label {
+  background-color: #05161c;
+  border-color: #00e5ff;
+}
+
+.fluid-toggle:checked + .fluid-label .fluid-drop {
+  background-color: #00e5ff;
+  box-shadow: 0 0 15px rgba(0, 229, 255, 0.6);
+  animation: jelly-forward 0.4s ease-in-out forwards;
+}
+    </code></pre>
+  </details>
+
+  <div class="toggle-wrapper">
+    <input type="checkbox" id="liquid-switch" class="fluid-toggle">
+    <label for="liquid-switch" class="fluid-label">
+      <span class="fluid-drop"></span>
+    </label>
+  </div>
+</li>
+
+<li class="animations">
+  <details>
+    <summary>HTML</summary>
+    <pre><code>
+&lt;hr class="pulse-line"&gt;
+    </code></pre>
+  </details>
+
+  <details>
+    <summary>CSS</summary>
+    <pre><code>
+@keyframes line-flow {
+  0% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: 40px 0%; /* Chiziqchalar oqib yurishi uchun surish */
+  }
+}
+
+.pulse-line {
+  border: none;
+  height: 4px;
+  max-width: 80%;
+  margin: 30px auto;
+  background-color: #1a1a24;
+  /* Chiziqlar qator bo'lib turishi uchun chiziqli gradient (linear-gradient) */
+  background-image: linear-gradient(
+    90deg, 
+    transparent 50%, 
+    #4ee4ff 50%, 
+    #8257e5 75%, 
+    transparent 75%
+  );
+  background-size: 40px 100%; /* Chiziqchalarning kengligi va oralig'i */
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(78, 228, 255, 0.5);
+  animation: line-flow 0.8s linear infinite; /* To'xtovsiz yurib turishi uchun */
+}
+    </code></pre>
+  </details>
+
+  <div style="width: 100%; padding: 20px 0;">
+    <hr class="pulse-line">
+  </div>
+</li>
+<li class="animations">
+  <details>
+    <summary>HTML</summary>
+    <pre><code>
+&lt;div class="neon-divider-box"&gt;
+  &lt;hr class="cyber-hr"&gt;
+  &lt;div class="hr-laser-dot"&gt;&lt;/div&gt;
+&lt;/div&gt;
+    </code></pre>
+  </details>
+
+  <details>
+    <summary>CSS</summary>
+    <pre><code>
+@keyframes laser-sweep {
+  0% {
+    left: 0%;
+    transform: translateX(0%) scaleX(1);
+    background-color: #ff007f;
+    box-shadow: 0 0 15px #ff007f, 0 0 30px #ff007f;
+  }
+  45% {
+    transform: translateX(-50%) scaleX(1.5);
+  }
+  50% {
+    left: 100%;
+    transform: translateX(-100%) scaleX(1);
+    background-color: #4ee4ff;
+    box-shadow: 0 0 15px #4ee4ff, 0 0 30px #4ee4ff;
+  }
+  55% {
+    transform: translateX(-50%) scaleX(1.5);
+  }
+  100% {
+    left: 0%;
+    transform: translateX(0%) scaleX(1);
+    background-color: #ff007f;
+    box-shadow: 0 0 15px #ff007f, 0 0 30px #ff007f;
+  }
+}
+
+@keyframes hr-glow {
+  0%, 100% {
+    border-color: rgba(255, 0, 127, 0.2);
+    box-shadow: 0 0 8px rgba(255, 0, 127, 0.1);
+  }
+  50% {
+    border-color: rgba(78, 228, 255, 0.2);
+    box-shadow: 0 0 8px rgba(78, 228, 255, 0.1);
+  }
+}
+
+.neon-divider-box {
+  position: relative;
+  max-width: 85%;
+  margin: 40px auto;
+  padding: 10px 0;
+}
+
+.cyber-hr {
+  border: none;
+  border-top: 2px dashed rgba(255, 255, 255, 0.15);
+  height: 0;
+  margin: 0;
+  animation: hr-glow 6s infinite ease-in-out;
+}
+
+.hr-laser-dot {
+  position: absolute;
+  top: 9px; /* Chiziqning aynan ustida turishi uchun */
+  left: 0;
+  width: 40px;
+  height: 4px;
+  border-radius: 10px;
+  background-color: #ff007f;
+  box-shadow: 0 0 12px #ff007f;
+  animation: laser-sweep 4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+    </code></pre>
+  </details>
+
+  <div style="width: 100%; padding: 10px 0; background: #0b0d10; border-radius: 10px;">
+    <div class="neon-divider-box">
+      <hr class="cyber-hr">
+      <div class="hr-laser-dot"></div>
+    </div>
+  </div>
+</li>
+
+<li class="animations">
+  <details>
+    <summary>HTML</summary>
+    <pre><code>
+&lt;div class="loader-wrapper"&gt;
+  &lt;div class="cyber-loading-text" data-text="LOADING..."&gt;LOADING...&lt;/div&gt;
+&lt;/div&gt;
+    </code></pre>
+  </details>
+
+  <details>
+    <summary>CSS</summary>
+    <pre><code>
+@keyframes text-glitch {
+  0% {
+    clip-path: inset(40% 0 61% 0);
+    transform: skew(0.3deg);
+  }
+  20% {
+    clip-path: inset(92% 0 1% 0);
+    transform: skew(-0.5deg);
+  }
+  40% {
+    clip-path: inset(15% 0 80% 0);
+    transform: skew(0.5deg);
+  }
+  60% {
+    clip-path: inset(80% 0 5% 0);
+    transform: skew(-0.3deg);
+  }
+  80% {
+    clip-path: inset(3% 0 92% 0);
+    transform: skew(0.8deg);
+  }
+  100% {
+    clip-path: inset(40% 0 61% 0);
+    transform: skew(0deg);
+  }
+}
+
+@keyframes glitch-color {
+  0%, 100% {
+    text-shadow: 2px -2px 0 #ff007f, -2px 2px 0 #4ee4ff;
+  }
+  50% {
+    text-shadow: -2px 2px 0 #ff007f, 2px -2px 0 #4ee4ff;
+  }
+}
+
+.loader-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  background-color: #0b0d10;
+  border-radius: 15px;
+}
+
+.cyber-loading-text {
+  position: relative;
+  color: #ffffff;
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: 6px;
+  font-family: 'Arial Black', sans-serif;
+  animation: glitch-color 2s infinite ease-in-out;
+}
+
+/* Glitch effekti uchun orqadagi qatlam (boshqa rangda) */
+.cyber-loading-text::before {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #0b0d10;
+  color: #4ee4ff;
+  clip-path: inset(0 0 0 0);
+  animation: text-glitch 1s infinite linear alternate-reverse;
+}
+
+/* Glitch effekti uchun ikkinchi qatlam */
+.cyber-loading-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #0b0d10;
+  color: #ff007f;
+  clip-path: inset(0 0 0 0);
+  animation: text-glitch 1.5s infinite linear alternate;
+}
+    </code></pre>
+  </details>
+
+  <div class="loader-wrapper">
+    <div class="cyber-loading-text" data-text="LOADING...">LOADING...</div>
+  </div>
+</li>
+<li class="animations">
+  <details>
+    <summary>HTML</summary>
+    <pre><code>
+&lt;div class="liquid-loader-box"&gt;
+  &lt;div class="liquid-ring"&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class="loading-dot"&gt;&lt;/div&gt;
+&lt;/div&gt;
+    </code></pre>
+  </details>
+
+  <details>
+    <summary>CSS</summary>
+    <pre><code>
+@keyframes ring-rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse-center {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(0.8);
+    box-shadow: 0 0 15px #4ee4ff, inset 0 0 10px #4ee4ff;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.2);
+    box-shadow: 0 0 25px #8257e5, inset 0 0 15px #8257e5;
+  }
+}
+
+.liquid-loader-box {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 40px auto;
+}
+
+.liquid-ring {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  animation: ring-rotate 2s linear infinite;
+}
+
+/* Suyuqliksimon aylanma qatlamlar */
+.liquid-ring span {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: linear-gradient(#4ee4ff, #8257e5, transparent);
+  filter: blur(4px);
+}
+
+.liquid-ring span:nth-child(1) {
+  filter: blur(2px);
+}
+
+.liquid-ring span:nth-child(2) {
+  transform: rotate(120deg);
+  filter: blur(6px);
+  opacity: 0.7;
+}
+
+.liquid-ring span:nth-child(3) {
+  transform: rotate(240deg);
+  filter: blur(10px);
+  opacity: 0.5;
+}
+
+/* Halqa ichidagi suyuq muhit effekti (Mask) */
+.liquid-ring::after {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  background: #0b0d10; /* Saytingiz foni rangi bilan bir xil bo'lishi kerak */
+  border-radius: 50%;
+}
+
+/* Markazdagi chiroyli pulsatsiyalanuvchi yadro */
+.loading-dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  background: #fff;
+  border-radius: 50%;
+  z-index: 10;
+  animation: pulse-center 1.5s ease-in-out infinite;
+}
+    </code></pre>
+  </details>
+
+  <div style="width: 100%; padding: 20px 0; background: #0b0d10; border-radius: 15px; display: flex; justify-content: center;">
+    <div class="liquid-loader-box">
+      <div class="liquid-ring">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <div class="loading-dot"></div>
+    </div>
+  </div>
+</li>
+<li class="animations">
+  <details>
+    <summary>HTML</summary>
+    <pre><code>
+&lt;div class="fan-container"&gt;
+  &lt;div class="fan-shroud"&gt;
+    &lt;div class="fan-blades"&gt;
+      &lt;div class="blade"&gt;&lt;/div&gt;
+      &lt;div class="blade"&gt;&lt;/div&gt;
+      &lt;div class="blade"&gt;&lt;/div&gt;
+      &lt;div class="center-cap"&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="fan-stand"&gt;&lt;/div&gt;
+  &lt;div class="fan-base"&gt;&lt;/div&gt;
+&lt;/div&gt;
+    </code></pre>
+  </details>
+
+  <details>
+    <summary>CSS</summary>
+    <pre><code>
+@keyframes fan-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes shroud-glow {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(78, 228, 255, 0.2), inset 0 0 10px rgba(78, 228, 255, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(78, 228, 255, 0.5), inset 0 0 15px rgba(78, 228, 255, 0.3);
+  }
+}
+
+.fan-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 40px auto;
+  width: 200px;
+}
+
+/* Ventilyator panjarasi (tashqi doira) */
+.fan-shroud {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  border: 4px solid #30363d;
+  border-radius: 50%;
+  background-color: rgba(22, 26, 35, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  animation: shroud-glow 3s infinite ease-in-out;
+}
+
+/* Paraklar asosi va aylanish animatsiyasi */
+.fan-blades {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  animation: fan-spin 0.8s linear infinite; /* Aylanish tezligi shu yerdan boshqariladi */
+}
+
+/* Umumiy parak stillari */
+.blade {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 24px;
+  height: 55px;
+  background: linear-gradient(to bottom, #4ee4ff, #8257e5);
+  border-radius: 50% 50% 20% 20%;
+  transform-origin: top center;
+}
+
+/* Paraklarni 120 gradusdan uch tomonga joylashtirish */
+.blade:nth-child(1) {
+  transform: translate(-50%, -100%) rotate(0deg);
+}
+
+.blade:nth-child(2) {
+  transform: translate(-50%, -100%) rotate(120deg);
+}
+
+.blade:nth-child(3) {
+  transform: translate(-50%, -100%) rotate(240deg);
+}
+
+/* Markazdagi yumaloq qopqoq */
+.center-cap {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 28px;
+  height: 28px;
+  background-color: #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+}
+
+/* Ventilyator oyog'i */
+.fan-stand {
+  width: 10px;
+  height: 50px;
+  background: linear-gradient(to bottom, #30363d, #161a23);
+  border-left: 1px solid #4ee4ff;
+}
+
+/* Ventilyator tagligi */
+.fan-base {
+  width: 70px;
+  height: 10px;
+  background-color: #30363d;
+  border-radius: 10px 10px 0 0;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+    </code></pre>
+  </details>
+
+  <div style="width: 100%; padding: 20px 0; display: flex; justify-content: center; background: #0b0d10; border-radius: 15px;">
+    <div class="fan-container">
+      <div class="fan-shroud">
+        <div class="fan-blades">
+          <div class="blade"></div>
+          <div class="blade"></div>
+          <div class="blade"></div>
+          <div class="center-cap"></div>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+</li>
+<li class="animations">
+  <details>
+    <summary>HTML</summary>
+    <pre><code>
+&lt;div class="orbit-loader"&gt;
+  &lt;div class="dot dot-1"&gt;&lt;/div&gt;
+  &lt;div class="dot dot-2"&gt;&lt;/div&gt;
+  &lt;div class="dot dot-3"&gt;&lt;/div&gt;
+  &lt;div class="dot dot-4"&gt;&lt;/div&gt;
+&lt;/div&gt;
+    </code></pre>
+  </details>
+
+  <details>
+    <summary>CSS</summary>
+    <pre><code>
+@keyframes swap-1 {
+  0% { transform: translate(0, 0); }
+  50% { transform: translate(40px, 40px) scale(1.3); filter: hue-rotate(90deg); }
+  100% { transform: translate(80px, 80px); }
+}
+
+@keyframes swap-2 {
+  0% { transform: translate(0, 0); }
+  50% { transform: translate(-40px, 40px) scale(0.7); opacity: 0.5; }
+  100% { transform: translate(-80px, 80px); }
+}
+
+@keyframes swap-3 {
+  0% { transform: translate(0, 0); }
+  50% { transform: translate(-40px, -40px) scale(1.3); filter: hue-rotate(180deg); }
+  100% { transform: translate(-80px, -80px); }
+}
+
+@keyframes swap-4 {
+  0% { transform: translate(0, 0); }
+  50% { transform: translate(40px, -40px) scale(0.7); opacity: 0.5; }
+  100% { transform: translate(80px, -80px); }
+}
+
+.orbit-loader {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  margin: 40px auto;
+}
+
+.dot {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+/* 1-burchak: Tepada chapda -> Pastga ongga yuradi */
+.dot-1 {
+  top: 0;
+  left: 0;
+  background-color: #4ee4ff;
+  box-shadow: 0 0 15px #4ee4ff;
+  animation: swap-1 1.5s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+}
+
+/* 2-burchak: Tepada ongga -> Pastga chapga yuradi */
+.dot-2 {
+  top: 0;
+  right: 0;
+  background-color: #8257e5;
+  box-shadow: 0 0 15px #8257e5;
+  animation: swap-2 1.5s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+}
+
+/* 3-burchak: Pastda ongga -> Tepaga chapga yuradi */
+.dot-3 {
+  bottom: 0;
+  right: 0;
+  background-color: #ff007f;
+  box-shadow: 0 0 15px #ff007f;
+  animation: swap-3 1.5s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+}
+
+/* 4-burchak: Pastda chapga -> Tepaga ongga yuradi */
+.dot-4 {
+  bottom: 0;
+  left: 0;
+  background-color: #ffaa00;
+  box-shadow: 0 0 15px #ffaa00;
+  animation: swap-4 1.5s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+}
+    </code></pre>
+  </details>
+
+  <div style="width: 100%; padding: 30px 0; display: flex; justify-content: center; background: #0b0d10; border-radius: 15px;">
+    <div class="orbit-loader">
+      <div class="dot dot-1"></div>
+      <div class="dot dot-2"></div>
+      <div class="dot dot-3"></div>
+      <div class="dot dot-4"></div>
+    </div>
+  </div>
+</li>
+    </ul>
+</div>
+
+
+    <script src="./main.js"></script>
+</body>
+</html>

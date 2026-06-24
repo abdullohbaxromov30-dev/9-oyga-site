@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Chat</title>
+    <link rel="stylesheet" href="./AI.css">
+    <link rel="icon" type="image/png" href="./pictures/logo.png" />
+    <script type="importmap">
+      {
+        "imports": {
+          "@google/generative-ai": "https://esm.run/@google/generative-ai"
+        }
+      }
+    </script>
+</head>
+<body>
+
+    <div class="chat-container">
+        <div class="chat-header">
+            <h2>Site AI</h2>
+        </div>
+        <div class="chat-box" id="chatBox"></div>
+        <div class="chat-input-area">
+            <input type="text" id="userInput" placeholder="Xabar yozing...">
+            <button id="sendBtn">Yuborish</button>
+        </div>
+    </div>
+
+  <script type="module">
+    import { GoogleGenerativeAI } from '@google/generative-ai';
+
+    const API_KEY = "AQ.Ab8RN6L5f6Vqm_wbw-gpiEoiYWD87WdD8RFIiarUZVhfoUkAUA"; 
+    const ai = new GoogleGenerativeAI(API_KEY);
+    
+    const model = ai.getGenerativeModel({ model: "gemini-2.5-flash" });
+
+    const chatBox = document.getElementById('chatBox');
+    const userInput = document.getElementById('userInput');
+    const sendBtn = document.getElementById('sendBtn');
+
+    function appendMessage(text, sender) {
+        const messageDiv = document.createElement('div');
+        messageDiv.className = `message ${sender}-message`;
+        messageDiv.innerText = text;
+        chatBox.appendChild(messageDiv);
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    async function fetchAIResponse(userMessage) {
+        const loadingDiv = document.createElement('div');
+        loadingDiv.className = 'message ai-message';
+        loadingDiv.id = "loadingStatus";
+        loadingDiv.innerText = "AI o'ylamoqda...";
+        chatBox.appendChild(loadingDiv);
+
+        try {
+            const result = await model.generateContent(userMessage);
+            const response = await result.response;
+            const text = response.text();
+
+            const loader = document.getElementById('loadingStatus');
+            if (loader) loader.remove();
+
+            if (text) {
+                appendMessage(text, 'ai');
+            } else {
+                appendMessage("Javob bo'sh qaytdi.", 'ai');
+            }
+
+        } catch (error) {
+            const loader = document.getElementById('loadingStatus');
+            if (loader) loader.remove();
+            console.error("Batafsil xatolik:", error);
+            appendMessage("Xatolik: So'rovni yuborib bo'lmadi.", 'ai');
+        }
+    }
+
+    sendBtn.addEventListener('click', function() {
+        const message = userInput.value.trim();
+        if (message === '') return;
+
+        appendMessage(message, 'user');
+        userInput.value = '';
+        fetchAIResponse(message);
+    });
+
+    userInput.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            sendBtn.click();
+        }
+    });
+</script>
+</body>
+</html>

@@ -1610,6 +1610,162 @@ function togglePass() {
     </div>
   </div>
 </li>
+<li class="animations">
+  
+  <!-- 1. HTML KOD DETAILS (Kengligi li bilan bir xil 100%) -->
+  <details>
+    <summary>HTML</summary>
+    <pre><code>
+&lt;div class="cyber-clock-container"&gt;
+  &lt;div class="clock-display"&gt;
+    &lt;span id="clock-hours"&gt;00&lt;/span&gt;
+    &lt;span class="clock-colon"&gt;:&lt;/span&gt;
+    &lt;span id="clock-minutes"&gt;00&lt;/span&gt;
+    &lt;span class="clock-colon"&gt;:&lt;/span&gt;
+    &lt;span id="clock-seconds"&gt;00&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+    </code></pre>
+  </details>
+
+  <!-- 2. CSS KOD DETAILS (Kengligi li bilan bir xil 100%) -->
+  <details>
+    <summary>CSS</summary>
+    <pre><code>
+.cyber-clock-container {
+  width: 50%;
+  margin: 0 auto;
+  background: #0d1117;
+  border: 2px solid #21262d;
+  border-radius: 16px;
+  padding: 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+.clock-display {
+  font-family: monospace;
+  font-size: 32px;
+  font-weight: bold;
+  color: #4ee4ff;
+  text-shadow: 0 0 10px rgba(78, 228, 255, 0.5);
+  letter-spacing: 2px;
+}
+.clock-colon {
+  animation: clockBlink 1s infinite steps(1);
+  color: #8257e5;
+}
+@keyframes clockBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+    </code></pre>
+  </details>
+
+  <!-- 3. JS KOD DETAILS (Kengligi li bilan bir xil 100%) -->
+  <details>
+    <summary>JavaScript</summary>
+    <pre><code>
+function startCyberClock() {
+  const hoursEl = document.getElementById('clock-hours');
+  const minutesEl = document.getElementById('clock-minutes');
+  const secondsEl = document.getElementById('clock-seconds');
+
+  setInterval(() => {
+    const now = new Date();
+    let h = now.getHours().toString().padStart(2, '0');
+    let m = now.getMinutes().toString().padStart(2, '0');
+    let s = now.getSeconds().toString().padStart(2, '0');
+
+    if(hoursEl) hoursEl.innerText = h;
+    if(minutesEl) minutesEl.innerText = m;
+    if(secondsEl) secondsEl.innerText = s;
+  }, 1000);
+}
+document.addEventListener('DOMContentLoaded', startCyberClock);
+    </code></pre>
+  </details>
+
+  <!-- 4. HAQIQIY JONLI NATIJA (Pastda alohida va eni 50%) -->
+  <div class="clock-result-box">
+    <div class="live-clock-body">
+      <span id="live-h">00</span>
+      <span class="live-colon">:</span>
+      <span id="live-m">00</span>
+      <span class="live-colon">:</span>
+      <span id="live-s">00</span>
+    </div>
+  </div>
+
+  <!-- FAQAT USHBU SOAT UCHUN MAXSUS VA XAVFSIZ STILLAR -->
+  <style>
+    /* Natija qutisini li ichida o'rtalash va kengligini 50% qilish */
+    .clock-result-box {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      margin-top: 25px;
+    }
+    .live-clock-body {
+      background-color: #0d1117;
+      border: 2px solid #21262d;
+      border-radius: 16px;
+      padding: 18px;
+      width: 50% !important; /* Siz aytgandek aniq 50% */
+      box-sizing: border-box;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+    }
+    .live-clock-body span {
+      font-family: 'Fira Code', Consolas, Monaco, monospace;
+      font-size: 32px;
+      font-weight: 700;
+      color: #4ee4ff;
+      text-shadow: 0 0 15px rgba(78, 228, 255, 0.6);
+      letter-spacing: 3px;
+    }
+    .live-clock-body .live-colon {
+      color: #8257e5;
+      animation: liveClockBlink 1s infinite steps(1);
+      text-shadow: 0 0 10px rgba(130, 87, 229, 0.6);
+      margin: 0 4px;
+    }
+    @keyframes liveClockBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.2; }
+    }
+  </style>
+
+
+  <script>
+    (function() {
+      function initLiveClock() {
+        const hEl = document.getElementById('live-h');
+        const mEl = document.getElementById('live-m');
+        const sEl = document.getElementById('live-s');
+
+        function update() {
+          const now = new Date();
+          if (hEl && mEl && sEl) {
+            hEl.textContent = String(now.getHours()).padStart(2, '0');
+            mEl.textContent = String(now.getMinutes()).padStart(2, '0');
+            sEl.textContent = String(now.getSeconds()).padStart(2, '0');
+          }
+        }
+        update();
+        setInterval(update, 1000);
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initLiveClock);
+      } else {
+        initLiveClock();
+      }
+    })();
+  </script>
+</li>
     </ul>
 </div>
 

@@ -2398,6 +2398,543 @@ function animateCounter(input) {
     </div>
   </details>
 </li>
+<li class="components">
+  <details>
+    <summary>HTML</summary>
+    <pre><code>
+&lt;div class="cyber-cards-wrapper"&gt;
+  &lt;!-- 1-Karta: Cyber Security --&gt;
+  &lt;div class="cyber-feature-card"&gt;
+    &lt;div class="card-glow-effect"&gt;&lt;/div&gt;
+    &lt;div class="card-accent-line"&gt;&lt;/div&gt;
+    
+    &lt;div class="card-icon-box cyan-glow"&gt;
+      &lt;span class="card-icon"&gt;&#128181;&lt;/span&gt;
+    &lt;/div&gt;
+    
+    &lt;h3 class="card-title"&gt;Kiberxavfsizlik&lt;/h3&gt;
+    &lt;p class="card-description"&gt;Tizimingizni zamonaviy kiberhujumlardan himoya qiling va xavfsizlik darajasini eng yuqori darajaga ko'taring.&lt;/p&gt;
+    
+    &lt;a href="#" class="card-action-link"&gt;
+      &lt;span&gt;Batafsil&lt;/span&gt;
+      &lt;svg class="arrow-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"&gt;
+        &lt;path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/&gt;
+      &lt;/svg&gt;
+    &lt;/a&gt;
+  &lt;/div&gt;
+
+  &lt;!-- 2-Karta: Full-Stack Dev --&gt;
+  &lt;div class="cyber-feature-card"&gt;
+    &lt;div class="card-glow-effect"&gt;&lt;/div&gt;
+    &lt;div class="card-accent-line purple-variant"&gt;&lt;/div&gt;
+    
+    &lt;div class="card-icon-box purple-glow"&gt;
+      &lt;span class="card-icon"&gt;&#9881;&lt;/span&gt;
+    &lt;/div&gt;
+    
+    &lt;h3 class="card-title"&gt;Full-Stack Dasturlash&lt;/h3&gt;
+    &lt;p class="card-description"&gt;Murakkab va yuqori yuklamalarga chidovchi veb-ilovalarni noldan boshlab kalit topshirguncha yaratish xizmati.&lt;/p&gt;
+    
+    &lt;a href="#" class="card-action-link"&gt;
+      &lt;span&gt;Batafsil&lt;/span&gt;
+      &lt;svg class="arrow-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"&gt;
+        &lt;path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/&gt;
+      &lt;/svg&gt;
+    &lt;/a&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+    </code></pre>
+  </details>
+
+  <details>
+    <summary>CSS</summary>
+    <pre><code>
+.cyber-cards-wrapper {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  width: 100%;
+  background-color: #0d1117;
+  border: 2px solid #21262d;
+  border-radius: 24px;
+  padding: 40px 30px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+  font-family: system-ui, -apple-system, sans-serif;
+  box-sizing: border-box;
+}
+
+.cyber-feature-card {
+  background: #161b22;
+  border: 2px solid #30363d;
+  border-radius: 20px;
+  padding: 30px 25px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  cursor: pointer;
+}
+
+/* Hover holatidagi asosiy o'zgarishlar */
+.cyber-feature-card:hover {
+  transform: translateY(-8px);
+  border-color: #4ee4ff;
+  box-shadow: 0 15px 35px rgba(78, 228, 255, 0.15);
+}
+
+.cyber-feature-card:hover:has(.purple-variant) {
+  border-color: #8257e5;
+  box-shadow: 0 15px 35px rgba(130, 87, 229, 0.15);
+}
+
+/* Orqa fondagi yorug'lik effekti */
+.card-glow-effect {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(800px circle at var(--x, 0px) var(--y, 0px), rgba(255,255,255,0.06), transparent 40%);
+  pointer-events: none;
+}
+
+/* Tepasidagi neon chiziq animatsiyasi */
+.card-accent-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 35%;
+  height: 3px;
+  background: linear-gradient(90deg, #4ee4ff, transparent);
+  transition: width 0.4s ease;
+}
+
+.card-accent-line.purple-variant {
+  background: linear-gradient(90deg, #8257e5, transparent);
+}
+
+.cyber-feature-card:hover .card-accent-line {
+  width: 100%;
+}
+
+/* Ikonka stili va pullatsiyasi */
+.card-icon-box {
+  width: 55px;
+  height: 55px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  background: #0d1117;
+  border: 1px solid #30363d;
+  transition: all 0.3s ease;
+}
+
+.card-icon {
+  font-size: 24px;
+}
+
+.cyan-glow { border-color: rgba(78, 228, 255, 0.3); color: #4ee4ff; }
+.purple-glow { border-color: rgba(130, 87, 229, 0.3); color: #8257e5; }
+
+.cyber-feature-card:hover .cyan-glow {
+  background: rgba(78, 228, 255, 0.1);
+  box-shadow: 0 0 15px rgba(78, 228, 255, 0.3);
+  border-color: #4ee4ff;
+}
+
+.cyber-feature-card:hover .purple-glow {
+  background: rgba(130, 87, 229, 0.1);
+  box-shadow: 0 0 15px rgba(130, 87, 229, 0.3);
+  border-color: #8257e5;
+}
+
+/* Matnlar stili */
+.card-title {
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0 0 12px 0;
+  letter-spacing: 0.5px;
+}
+
+.card-description {
+  color: #8b949e;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0 0 25px 0;
+  flex-grow: 1;
+}
+
+/* Pastki havola (Link) stili */
+.card-action-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #8b949e;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+}
+
+.arrow-icon {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.3s ease;
+}
+
+.cyber-feature-card:hover .card-action-link {
+  color: #4ee4ff;
+}
+.cyber-feature-card:hover:has(.purple-variant) .card-action-link {
+  color: #8257e5;
+}
+
+.cyber-feature-card:hover .arrow-icon {
+  transform: translateX(5px);
+}
+    </code></pre>
+  </details>
+
+  <div class="cyber-cards-wrapper">
+    <div class="cyber-feature-card">
+      <div class="card-glow-effect"></div>
+      <div class="card-accent-line"></div>
+      
+      <div class="card-icon-box cyan-glow">
+        <span class="card-icon">💻</span>
+      </div>
+      
+      <h3 class="card-title">Kiberxavfsizlik</h3>
+      <p class="card-description">Tizimingizni zamonaviy kiberhujumlardan himoya qiling va xavfsizlik darajasini eng yuqori darajaga ko'taring.</p>
+      
+      <a href="#" class="card-action-link" onclick="event.preventDefault();">
+        <span>Batafsil</span>
+        <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+
+    <div class="cyber-feature-card">
+      <div class="card-glow-effect"></div>
+      <div class="card-accent-line purple-variant"></div>
+      
+      <div class="card-icon-box purple-glow">
+        <span class="card-icon">⚙️</span>
+      </div>
+      
+      <h3 class="card-title">Full-Stack Dasturlash</h3>
+      <p class="card-description">Murakkab va yuqori yuklamalarga chidovchi veb-ilovalarni noldan boshlab kalit topshirguncha yaratish xizmati.</p>
+      
+      <a href="#" class="card-action-link" onclick="event.preventDefault();">
+        <span>Batafsil</span>
+        <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</li>
+<li class="components">
+  <details>
+    <summary>HTML</summary>
+    <pre><code>
+&lt;div class="cyber-tabs-container"&gt;
+  &lt;h3 class="tabs-main-title"&gt;Komponent Kodlari&lt;/h3&gt;
+  
+  &lt;input type="radio" id="tab-html" name="cyber-tab-group" class="tab-switch-input" checked&gt;
+  &lt;input type="radio" id="tab-css" name="cyber-tab-group" class="tab-switch-input"&gt;
+  &lt;input type="radio" id="tab-js" name="cyber-tab-group" class="tab-switch-input"&gt;
+
+  &lt;div class="tabs-nav-bar"&gt;
+    &lt;label for="tab-html" class="tab-toggle-label html-trigger"&gt;
+      &lt;span class="lang-dot"&gt;&lt;/span&gt; HTML
+    &lt;/label&gt;
+    &lt;label for="tab-css" class="tab-toggle-label css-trigger"&gt;
+      &lt;span class="lang-dot"&gt;&lt;/span&gt; CSS
+    &lt;/label&gt;
+    &lt;label for="tab-js" class="tab-toggle-label js-trigger"&gt;
+      &lt;span class="lang-dot"&gt;&lt;/span&gt; JS
+    &lt;/label&gt;
+  &lt;/div&gt;
+
+  &lt;div class="tabs-content-viewport"&gt;
+    &lt;div class="code-panel-box html-panel"&gt;
+      &lt;pre&gt;&lt;code&gt;&amp;lt;div class="box"&amp;gt;&amp;lt;h1&amp;gt;Cyber World&amp;lt;/h1&amp;gt;&amp;lt;/div&amp;gt;&lt;/code&gt;&lt;/pre&gt;
+    &lt;/div&gt;
+    &lt;div class="code-panel-box css-panel"&gt;
+      &lt;pre&gt;&lt;code&gt;.box { color: #4ee4ff; }&lt;/code&gt;&lt;/pre>
+    &lt;/div&gt;
+    &lt;div class="code-panel-box js-panel"&gt;
+      &lt;pre&gt;&lt;code&gt;console.log('Active!');&lt;/code&gt;&lt;/pre>
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+    </code></pre>
+  </details>
+
+  <details>
+    <summary>CSS</summary>
+    <pre><code>
+.cyber-tabs-container {
+  background-color: #0d1117;
+  border: 2px solid #21262d;
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+  font-family: system-ui, sans-serif;
+}
+.tabs-main-title { color: #ffffff; font-size: 18px; margin-bottom: 20px; }
+.tab-switch-input { display: none !important; }
+.tabs-nav-bar { display: flex; gap: 10px; background: #161b22; padding: 8px; border-radius: 12px; border: 1px solid #30363d; }
+.tab-toggle-label { flex: 1; text-align: center; padding: 10px; color: #8b949e; font-weight: bold; cursor: pointer; border-radius: 8px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.lang-dot { width: 8px; height: 8px; border-radius: 50%; background: #8b949e; }
+.tabs-content-viewport { background: #161b22; border: 1px solid #30363d; border-radius: 12px; overflow: hidden; }
+.code-panel-box { display: none; padding: 20px; color: #e6edf3; }
+
+#tab-html:checked ~ .tabs-nav-bar .html-trigger { background: rgba(230, 81, 0, 0.15); color: #ff6d00; }
+#tab-html:checked ~ .tabs-nav-bar .html-trigger .lang-dot { background: #ff6d00; }
+#tab-html:checked ~ .tabs-content-viewport .html-panel { display: block !important; }
+
+#tab-css:checked ~ .tabs-nav-bar .css-trigger { background: rgba(78, 228, 255, 0.1); color: #4ee4ff; }
+#tab-css:checked ~ .tabs-nav-bar .css-trigger .lang-dot { background: #4ee4ff; }
+#tab-css:checked ~ .tabs-content-viewport .css-panel { display: block !important; }
+
+#tab-js:checked ~ .tabs-nav-bar .js-trigger { background: rgba(255, 214, 0, 0.1); color: #ffd600; }
+#tab-js:checked ~ .tabs-nav-bar .js-trigger .lang-dot { background: #ffd600; }
+#tab-js:checked ~ .tabs-content-viewport .js-panel { display: block !important; }
+    </code></pre>
+  </details>
+
+  <div class="cyber-tabs-container">
+    <h3 class="tabs-main-title">Komponent Kodlari (Jonli namuna)</h3>
+    
+    <input type="radio" id="final-tab-html" name="final-tab-group" class="tab-switch-input" checked>
+    <input type="radio" id="final-tab-css" name="final-tab-group" class="tab-switch-input">
+    <input type="radio" id="final-tab-js" name="final-tab-group" class="tab-switch-input">
+
+    <div class="tabs-nav-bar">
+      <label for="final-tab-html" class="tab-toggle-label html-trigger">
+        <span class="lang-dot"></span> HTML
+      </label>
+      <label for="final-tab-css" class="tab-toggle-label css-trigger">
+        <span class="lang-dot"></span> CSS
+      </label>
+      <label for="final-tab-js" class="tab-toggle-label js-trigger">
+        <span class="lang-dot"></span> JS
+      </label>
+    </div>
+
+    <div class="tabs-content-viewport">
+      <div class="code-panel-box html-panel">
+        <pre><code>&lt;div class="box"&gt;
+  &lt;h1&gt;Cyber World&lt;/h1&gt;
+&lt;/div&gt;</code></pre>
+      </div>
+
+      <div class="code-panel-box css-panel">
+        <pre><code>.box {
+  background: #0d1117;
+  color: #4ee4ff;
+  box-shadow: 0 0 15px #4ee4ff;
+}</code></pre>
+      </div>
+
+      <div class="code-panel-box js-panel">
+        <pre><code>const box = document.querySelector('.box');
+box.addEventListener('click', () => {
+  console.log('Cyber Neon Active!');
+});</code></pre>
+      </div>
+    </div>
+  </div>
+
+
+</li>
+<li class="components">
+  <details>
+    <summary>HTML</summary>
+    <pre><code>
+&lt;div class="cyber-tabs-container"&gt;
+  &lt;h3 class="tabs-main-title"&gt;Maktab Fanlari&lt;/h3&gt;
+  
+  &lt;input type="radio" id="tab-tarix" name="school-tab-group" class="tab-switch-input" checked&gt;
+  &lt;input type="radio" id="tab-onatili" name="school-tab-group" class="tab-switch-input"&gt;
+  &lt;input type="radio" id="tab-matematika" name="school-tab-group" class="tab-switch-input"&gt;
+
+  &lt;div class="tabs-nav-bar"&gt;
+    &lt;label for="tab-tarix" class="tab-toggle-label tarix-trigger"&gt;
+      &lt;span class="lang-dot"&gt;&lt;/span&gt; Tarix
+    &lt;/label&gt;
+    &lt;label for="tab-onatili" class="tab-toggle-label onatili-trigger"&gt;
+      &lt;span class="lang-dot"&gt;&lt;/span&gt; Ona tili
+    &lt;/label&gt;
+    &lt;label for="tab-matematika" class="tab-toggle-label matematika-trigger"&gt;
+      &lt;span class="lang-dot"&gt;&lt;/span&gt; Matematika
+    &lt;/label&gt;
+  &lt;/div&gt;
+
+  &lt;div class="tabs-content-viewport"&gt;
+    &lt;div class="code-panel-box tarix-panel"&gt;
+      &lt;h4&gt;Tarix fani haqida&lt;/h4&gt;
+      &lt;p&gt;O'tmishni o'rganish orqali kelajakni quramiz. Buyuk ajdodlarimiz va tarixiy voqealar kronologiyasi.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="code-panel-box onatili-panel"&gt;
+      &lt;h4&gt;Ona tili fani haqida&lt;/h4&gt;
+      &lt;p&gt;Til — millat ko'zgusi. Grammatika, imlo qoidalari va nutq madaniyatini yuksaltirish asoslari.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="code-panel-box matematika-panel"&gt;
+      &lt;h4&gt;Matematika fani haqida&lt;/h4&gt;
+      &lt;p&gt;Fidokorona aniqlik. Logika, tenglamalar, geometrik shakllar va hayotiy hisob-kitoblar asosi.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+    </code></pre>
+  </details>
+
+  <details>
+    <summary>CSS</summary>
+    <pre><code>
+.cyber-tabs-container {
+  background-color: #0d1117;
+  border: 2px solid #21262d;
+  border-radius: 20px;
+  padding: 30px;
+  font-family: system-ui, sans-serif;
+}
+.tabs-main-title { color: #ffffff; font-size: 18px; margin-bottom: 20px; }
+.tab-switch-input { display: none !important; }
+.tabs-nav-bar { display: flex; gap: 10px; background: #161b22; padding: 8px; border-radius: 12px; border: 1px solid #30363d; }
+.tab-toggle-label { flex: 1; text-align: center; padding: 10px; color: #8b949e; font-weight: bold; cursor: pointer; border-radius: 8px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.lang-dot { width: 8px; height: 8px; border-radius: 50%; background: #8b949e; }
+.tabs-content-viewport { background: #161b22; border: 1px solid #30363d; border-radius: 12px; overflow: hidden; }
+.code-panel-box { display: none; padding: 20px; color: #e6edf3; }
+
+#tab-tarix:checked ~ .tabs-nav-bar .tarix-trigger { background: rgba(255, 193, 7, 0.15); color: #ffc107; }
+#tab-tarix:checked ~ .tabs-nav-bar .tarix-trigger .lang-dot { background: #ffc107; }
+#tab-tarix:checked ~ .tabs-content-viewport .tarix-panel { display: block !important; }
+
+#tab-onatili:checked ~ .tabs-nav-bar .onatili-trigger { background: rgba(76, 175, 80, 0.15); color: #4caf50; }
+#tab-onatili:checked ~ .tabs-nav-bar .onatili-trigger .lang-dot { background: #4caf50; }
+#tab-onatili:checked ~ .tabs-content-viewport .onatili-panel { display: block !important; }
+
+#tab-matematika:checked ~ .tabs-nav-bar .matematika-trigger { background: rgba(78, 228, 255, 0.1); color: #4ee4ff; }
+#tab-matematika:checked ~ .tabs-nav-bar .matematika-trigger .lang-dot { background: #4ee4ff; }
+#tab-matematika:checked ~ .tabs-content-viewport .matematika-panel { display: block !important; }
+    </code></pre>
+  </details>
+
+  <div class="school-tabs-container">
+    <h3 class="school-tabs-title">Maktab Fanlari (Jonli namuna)</h3>
+    
+    <input type="radio" id="school-tab-tarix" name="school-preview-group" class="school-input-switch" checked>
+    <input type="radio" id="school-tab-onatili" name="school-preview-group" class="school-input-switch">
+    <input type="radio" id="school-tab-matematika" name="school-preview-group" class="school-input-switch">
+
+    <div class="school-nav-bar">
+      <label for="school-tab-tarix" class="school-label tarix-btn">
+        <span class="school-dot"></span> Tarix
+      </label>
+      <label for="school-tab-onatili" class="school-label onatili-btn">
+        <span class="school-dot"></span> Ona tili
+      </label>
+      <label for="school-tab-matematika" class="school-label matematika-btn">
+        <span class="school-dot"></span> Matematika
+      </label>
+    </div>
+
+    <div class="school-viewport">
+      <div class="school-panel tarix-content">
+        <h4 style="color: #ffc107; margin-top: 0; margin-bottom: 10px;">Tarix fani</h4>
+        <p style="margin: 0; line-height: 1.6; font-size: 14px;">O'tmishni o'rganish orqali kelajakni quramiz. Buyuk ajdodlarimiz hayoti va jahon tarixidagi eng muhim burilish nuqtalari kronologiyasi.</p>
+      </div>
+
+      <div class="school-panel onatili-content">
+        <h4 style="color: #4caf50; margin-top: 0; margin-bottom: 10px;">Ona tili fani</h4>
+        <p style="margin: 0; line-height: 1.6; font-size: 14px;">Til — millat ko'zgusi va milliy o'zlik. Grammatika qoidalari, so'z boyligi, boy adabiy merosimiz va to'g'ri nutq madaniyatini yuksaltirish asoslari.</p>
+      </div>
+
+      <div class="school-panel matematika-content">
+        <h4 style="color: #4ee4ff; margin-top: 0; margin-bottom: 10px;">Matematika fani</h4>
+        <p style="margin: 0; line-height: 1.6; font-size: 14px;">Fanlar ichra fidokorona aniqlik. Mantiqiy fikrlash, murakkab algoritm va tenglamalar, geometrik jism shakllari hamda kundalik hayotiy hisob-kitoblar poydevori.</p>
+      </div>
+    </div>
+  </div>
+
+  
+</li>
+<li class="components">
+  <details>
+    <summary>HTML</summary>
+    <pre><code>
+&lt;div class="cyber-faq-container"&gt;
+  &lt;h3 class="faq-main-title"&gt;Ko'p beriladigan savollar&lt;/h3&gt;
+
+  &lt;details class="faq-item"&gt;
+    &lt;summary class="faq-trigger"&gt;Kurslar qachon boshlanadi?&lt;/summary&gt;
+    &lt;div class="faq-content"&gt;
+      &lt;p&gt;Barcha guruhlarimiz har oyning boshida va o'rtasida yangidan start oladi. Ro'yxatdan o'tish tugmasi orqali joyingizni band qilishingiz mumkin.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/details&gt;
+
+  &lt;details class="faq-item"&gt;
+    &lt;summary class="faq-trigger"&gt;Sertifikat beriladimi?&lt;/summary&gt;
+    &lt;div class="faq-content"&gt;
+      &lt;p&gt;Ha, albatta! Kursni muvaffaqiyatli yakunlagan va yakuniy imtihondan o'tgan barcha o'quvchilarga maxsus QR-kodli sertifikat topshiriladi.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/details&gt;
+&lt;/div&gt;
+    </code></pre>
+  </details>
+
+  <details>
+    <summary>CSS</summary>
+    <pre><code>
+.cyber-faq-container {
+  background-color: #0d1117;
+  border: 2px solid #21262d;
+  border-radius: 20px;
+  padding: 30px;
+  font-family: system-ui, sans-serif;
+}
+.faq-main-title { color: #ffffff; font-size: 18px; margin-bottom: 25px; }
+.faq-item { background: #161b22; border: 1px solid #30363d; border-radius: 12px; margin-bottom: 15px; overflow: hidden; transition: all 0.3s; }
+.faq-item[open] { border-color: #4ee4ff; box-shadow: 0 0 15px rgba(78, 228, 255, 0.1); }
+.faq-trigger { padding: 16px 20px; color: #ffffff; font-weight: 600; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+.faq-trigger::after { content: '➔'; color: #8b949e; transition: transform 0.3s; font-size: 12px; }
+.faq-item[open] .faq-trigger::after { transform: rotate(90deg); color: #4ee4ff; }
+.faq-content { padding: 0 20px 20px 20px; color: #8b949e; font-size: 14px; line-height: 1.6; border-top: 1px solid rgba(48, 54, 61, 0.5); padding-top: 15px; }
+    </code></pre>
+  </details>
+
+  <div class="faq-live-container">
+    <h3 class="faq-live-title">Ko'p beriladigan savollar (Jonli namuna)</h3>
+
+    <details class="faq-live-item">
+      <summary class="faq-live-trigger">Kurslar qachon boshlanadi?</summary>
+      <div class="faq-live-content">
+        <p>Barcha guruhlarimiz har oyning boshida va o'rtasida yangidan start oladi. Saytdagi ro'yxatdan o'tish formasi orqali hoziroq joyingizni qulay band qilishingiz mumkin.</p>
+      </div>
+    </details>
+
+    <details class="faq-live-item">
+      <summary class="faq-live-trigger">O'qish uchun noutbuk kerakmi?</summary>
+      <div class="faq-live-content">
+        <p>Amaliy vazifalarni bajarish, kod yozish va darsda samarali ishlash uchun o'zingizning shaxsiy noutbukingiz bo'lgani juda yaxshi. Bu sizga uydayam mustaqil ishlash imkonini beradi.</p>
+      </div>
+    </details>
+  </div>
+
+
+</li>
+
 
         </ul>
     </div>

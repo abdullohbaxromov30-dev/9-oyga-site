@@ -3841,3 +3841,258 @@ code {
   .feedback-subtitle { font-size: 14px; }
   .input-group input, .input-group textarea { font-size: 16px; }
 }
+
+.cyber-cards-wrapper {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  width: 100%;
+  background-color: #0d1117;
+  border: 2px solid #21262d;
+  border-radius: 24px;
+  padding: 40px 30px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+  font-family: system-ui, -apple-system, sans-serif;
+  box-sizing: border-box;
+}
+
+.cyber-feature-card {
+  background: #161b22;
+  border: 2px solid #30363d;
+  border-radius: 20px;
+  padding: 30px 25px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  cursor: pointer;
+}
+
+/* Hover holatidagi asosiy o'zgarishlar */
+.cyber-feature-card:hover {
+  transform: translateY(-8px);
+  border-color: #4ee4ff;
+  box-shadow: 0 15px 35px rgba(78, 228, 255, 0.15);
+}
+
+.cyber-feature-card:hover:has(.purple-variant) {
+  border-color: #8257e5;
+  box-shadow: 0 15px 35px rgba(130, 87, 229, 0.15);
+}
+
+/* Orqa fondagi yorug'lik effekti */
+.card-glow-effect {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(800px circle at var(--x, 0px) var(--y, 0px), rgba(255,255,255,0.06), transparent 40%);
+  pointer-events: none;
+}
+
+/* Tepasidagi neon chiziq animatsiyasi */
+.card-accent-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 35%;
+  height: 3px;
+  background: linear-gradient(90deg, #4ee4ff, transparent);
+  transition: width 0.4s ease;
+}
+
+.card-accent-line.purple-variant {
+  background: linear-gradient(90deg, #8257e5, transparent);
+}
+
+.cyber-feature-card:hover .card-accent-line {
+  width: 100%;
+}
+
+/* Ikonka stili va pullatsiyasi */
+.card-icon-box {
+  width: 55px;
+  height: 55px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  background: #0d1117;
+  border: 1px solid #30363d;
+  transition: all 0.3s ease;
+}
+
+.card-icon {
+  font-size: 24px;
+}
+
+.cyan-glow { border-color: rgba(78, 228, 255, 0.3); color: #4ee4ff; }
+.purple-glow { border-color: rgba(130, 87, 229, 0.3); color: #8257e5; }
+
+.cyber-feature-card:hover .cyan-glow {
+  background: rgba(78, 228, 255, 0.1);
+  box-shadow: 0 0 15px rgba(78, 228, 255, 0.3);
+  border-color: #4ee4ff;
+}
+
+.cyber-feature-card:hover .purple-glow {
+  background: rgba(130, 87, 229, 0.1);
+  box-shadow: 0 0 15px rgba(130, 87, 229, 0.3);
+  border-color: #8257e5;
+}
+
+/* Matnlar stili */
+.card-title {
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0 0 12px 0;
+  letter-spacing: 0.5px;
+}
+
+.card-description {
+  color: #8b949e;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0 0 25px 0;
+  flex-grow: 1;
+}
+
+/* Pastki havola (Link) stili */
+.card-action-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #8b949e;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+}
+
+.arrow-icon {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.3s ease;
+}
+
+.cyber-feature-card:hover .card-action-link {
+  color: #4ee4ff;
+}
+.cyber-feature-card:hover:has(.purple-variant) .card-action-link {
+  color: #8257e5;
+}
+
+.cyber-feature-card:hover .arrow-icon {
+  transform: translateX(5px);
+}
+
+
+    .cyber-tabs-container {
+      background-color: #0d1117;
+      border: 2px solid #21262d;
+      border-radius: 20px;
+      padding: 30px;
+      width: 100%;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+      font-family: system-ui, -apple-system, sans-serif;
+      box-sizing: border-box;
+      margin-top: 15px;
+    }
+    .tabs-main-title { color: #ffffff; font-size: 18px; margin: 0 0 20px 0; font-weight: 700; }
+    .tab-switch-input { display: none !important; }
+    .tabs-nav-bar { display: flex; gap: 10px; background-color: #161b22; padding: 8px; border-radius: 12px; border: 1px solid #30363d; margin-bottom: 20px; }
+    .tab-toggle-label { flex: 1; text-align: center; padding: 10px 15px; color: #8b949e; font-size: 14px; font-weight: 700; cursor: pointer; border-radius: 8px; transition: all 0.25s ease; display: flex; align-items: center; justify-content: center; gap: 8px; user-select: none; }
+    .tab-toggle-label:hover { color: #ffffff; background-color: rgba(255, 255, 255, 0.03); }
+    .lang-dot { width: 8px; height: 8px; border-radius: 50%; background-color: #8b949e; transition: transform 0.2s; }
+    .tabs-content-viewport { background-color: #161b22; border: 1px solid #30363d; border-radius: 12px; overflow: hidden; }
+    .code-panel-box { display: none; padding: 20px; margin: 0; }
+    .code-panel-box pre { margin: 0; white-space: pre-wrap; word-wrap: break-word; }
+    .code-panel-box code { font-family: monospace; color: #e6edf3; font-size: 14px; line-height: 1.5; }
+
+    #final-tab-html:checked ~ .tabs-nav-bar .html-trigger { background-color: rgba(230, 81, 0, 0.15); color: #ff6d00; }
+    #final-tab-html:checked ~ .tabs-nav-bar .html-trigger .lang-dot { background-color: #ff6d00; transform: scale(1.3); }
+    #final-tab-html:checked ~ .tabs-content-viewport .html-panel { display: block !important; }
+
+    #final-tab-css:checked ~ .tabs-nav-bar .css-trigger { background-color: rgba(78, 228, 255, 0.1); color: #4ee4ff; }
+    #final-tab-css:checked ~ .tabs-nav-bar .css-trigger .lang-dot { background-color: #4ee4ff; transform: scale(1.3); }
+    #final-tab-css:checked ~ .tabs-content-viewport .css-panel { display: block !important; }
+
+    #final-tab-js:checked ~ .tabs-nav-bar .js-trigger { background-color: rgba(255, 214, 0, 0.1); color: #ffd600; }
+    #final-tab-js:checked ~ .tabs-nav-bar .js-trigger .lang-dot { background-color: #ffd600; transform: scale(1.3); }
+    #final-tab-js:checked ~ .tabs-content-viewport .js-panel { display: block !important; }
+
+
+
+    .school-tabs-container {
+      background-color: #0d1117;
+      border: 2px solid #21262d;
+      border-radius: 20px;
+      padding: 30px;
+      width: 100%;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+      font-family: system-ui, -apple-system, sans-serif;
+      box-sizing: border-box;
+      margin-top: 15px;
+    }
+    .school-tabs-title { color: #ffffff; font-size: 18px; margin: 0 0 20px 0; font-weight: 700; }
+    .school-input-switch { display: none !important; }
+    .school-nav-bar { display: flex; gap: 10px; background-color: #161b22; padding: 8px; border-radius: 12px; border: 1px solid #30363d; margin-bottom: 20px; }
+    .school-label { flex: 1; text-align: center; padding: 10px 15px; color: #8b949e; font-size: 14px; font-weight: 700; cursor: pointer; border-radius: 8px; transition: all 0.25s ease; display: flex; align-items: center; justify-content: center; gap: 8px; user-select: none; }
+    .school-label:hover { color: #ffffff; background-color: rgba(255, 255, 255, 0.03); }
+    .school-dot { width: 8px; height: 8px; border-radius: 50%; background-color: #8b949e; transition: transform 0.2s; }
+    .school-viewport { background-color: #161b22; border: 1px solid #30363d; border-radius: 12px; overflow: hidden; }
+    .school-panel { display: none; padding: 20px; margin: 0; color: #e6edf3; }
+
+    /* 🌟 Fanning aktivlik holatiga qarab rang almashishi 🌟 */
+    #school-tab-tarix:checked ~ .school-nav-bar .tarix-btn { background-color: rgba(255, 193, 7, 0.15); color: #ffc107; }
+    #school-tab-tarix:checked ~ .school-nav-bar .tarix-btn .school-dot { background-color: #ffc107; transform: scale(1.3); }
+    #school-tab-tarix:checked ~ .school-viewport .tarix-content { display: block !important; }
+
+    #school-tab-onatili:checked ~ .school-nav-bar .onatili-btn { background-color: rgba(76, 175, 80, 0.15); color: #4caf50; }
+    #school-tab-onatili:checked ~ .school-nav-bar .onatili-btn .school-dot { background-color: #4caf50; transform: scale(1.3); }
+    #school-tab-onatili:checked ~ .school-viewport .onatili-content { display: block !important; }
+
+    #school-tab-matematika:checked ~ .school-nav-bar .matematika-btn { background-color: rgba(78, 228, 255, 0.1); color: #4ee4ff; }
+    #school-tab-matematika:checked ~ .school-nav-bar .matematika-btn .school-dot { background-color: #4ee4ff; transform: scale(1.3); }
+    #school-tab-matematika:checked ~ .school-viewport .matematika-content { display: block !important; }
+
+
+    .faq-live-container {
+      background-color: #0d1117;
+      border: 2px solid #21262d;
+      border-radius: 20px;
+      padding: 30px;
+      width: 100%;
+      box-sizing: border-box;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+      font-family: system-ui, -apple-system, sans-serif;
+      margin-top: 15px;
+    }
+    .faq-live-title { color: #fff; font-size: 18px; margin: 0 0 25px 0; font-weight: 700; }
+    .faq-live-item { background-color: #161b22; border: 1px solid #30363d; border-radius: 12px; margin-bottom: 15px; overflow: hidden; transition: all 0.3s ease; }
+    
+    
+    .faq-live-item[open] { border-color: #4ee4ff; box-shadow: 0 0 15px rgba(78, 228, 255, 0.15); }
+    
+    .faq-live-trigger { padding: 16px 20px; color: #ffffff; font-size: 15px; font-weight: 600; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; user-select: none; }
+    .faq-live-trigger::-webkit-details-marker { display: none; } 
+    
+    
+    .faq-live-trigger::after { content: '➔'; color: #8b949e; font-size: 12px; transition: transform 0.3s ease, color 0.3s ease; }
+    .faq-live-item[open] .faq-live-trigger::after { transform: rotate(90deg); color: #4ee4ff; }
+    .faq-live-trigger:hover { background-color: rgba(255, 255, 255, 0.02); }
+
+    .faq-live-content { padding: 0 20px 20px 20px; color: #8b949e; font-size: 14px; line-height: 1.6; border-top: 1px solid #30363d; padding-top: 15px; animation: faqSlideIn 0.3s ease; }
+    
+    @keyframes faqSlideIn {
+      from { opacity: 0; transform: translateY(-5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+ 
